@@ -71,7 +71,7 @@
     </p>
 
     <div class="hero-ctas">
-      <button type="button" class="get-started-btn" (click)="login.emit()">
+      <button *ngIf="!isLoggedIn" type="button" class="get-started-btn" (click)="login.emit()">
         Get started
       </button>
       <button type="button" class="hero-secondary" (click)="viewPlans.emit()">

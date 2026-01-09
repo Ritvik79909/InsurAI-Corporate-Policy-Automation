@@ -43,10 +43,7 @@
               <input class="input" [value]="profile.email || ''" disabled />
             </label>
 
-            <label class="field">
-              <span class="field-label">Phone</span>
-              <input class="input" [(ngModel)]="profile.phone" />
-            </label>
+
 
             <label class="field">
               <span class="field-label">Location</span>
@@ -70,10 +67,7 @@
               </label>
             </ng-container>
 
-            <label *ngIf="isCustomer" class="field">
-              <span class="field-label">Company name</span>
-              <input class="input" [(ngModel)]="profile.companyName" />
-            </label>
+
           </div>
 
           <button type="button" class="primary-save-btn" (click)="handleSaveProfile()" [disabled]="savingProfile">

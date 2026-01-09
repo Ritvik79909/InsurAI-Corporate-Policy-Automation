@@ -12,6 +12,8 @@ export class AdminChartsPanelComponent implements OnChanges {
   @Input() userStats: any[] = [];
   @Input() appointmentStats: any[] = [];
   @Input() loading: boolean = false;
+  @Input() showAppointmentStats: boolean = true;
+  @Input() showUserStats: boolean = true;
 
   userChartData: any = null;
   appointmentChartData: any = null;

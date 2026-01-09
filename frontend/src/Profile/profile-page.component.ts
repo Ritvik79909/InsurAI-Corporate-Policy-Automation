@@ -48,6 +48,11 @@ export class ProfilePageComponent implements OnInit {
       this.profile = {
         name: authData.name,
         email: authData.email,
+        phone: authData.phone,
+        location: authData.location,
+        bio: authData.bio,
+        experienceYears: authData.experienceYears,
+        specialties: authData.specialties,
         role: authData.role
       };
     }
@@ -99,7 +104,13 @@ export class ProfilePageComponent implements OnInit {
 
     this.profileService.updateProfile(this.profile).subscribe({
       next: (updated) => {
-        this.profile = updated;
+        // Merge response with local state to preserve fields (like phone) 
+        // that might be missing or incomplete in the backend response
+        this.profile = { ...this.profile, ...updated };
+
+        // Update local session
+        this.authService.updateUser(this.profile);
+
         this.saveMessage = "Profile saved successfully.";
         this.savingProfile = false;
       },

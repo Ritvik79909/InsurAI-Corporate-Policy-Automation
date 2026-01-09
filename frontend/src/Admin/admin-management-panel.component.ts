@@ -3,16 +3,19 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AdminService, User, Plan } from './admin.service';
 
+import { AdminChartsPanelComponent } from './admin-charts-panel.component';
 @Component({
   selector: 'app-admin-management-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AdminChartsPanelComponent],
   templateUrl: './admin-management-panel.component.html',
   styleUrls: ['./admin-management-panel.component.css']
 })
 export class AdminManagementPanelComponent implements OnInit, OnChanges {
   @Input() mode: 'users' | 'policies' = 'users';
   @Input() onSelectItem: (item: any) => void = () => { };
+  @Input() userStats: any[] = [];
+  @Input() appointmentStats: any[] = [];
 
   activeTab: 'users' | 'policies' = 'users';
 
@@ -151,6 +154,8 @@ export class AdminManagementPanelComponent implements OnInit, OnChanges {
     });
   }
 
+  selectedFile: File | null = null;
+
   startCreatePlan() {
     this.planEdit = {
       name: "",
@@ -160,14 +165,24 @@ export class AdminManagementPanelComponent implements OnInit, OnChanges {
       active: true,
       description: "",
     };
+    this.selectedFile = null;
   }
 
   startEditPlan(plan: Plan) {
     this.planEdit = { ...plan };
+    this.selectedFile = null;
   }
 
   cancelPlanEdit() {
     this.planEdit = null;
+    this.selectedFile = null;
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFile = file;
+    }
   }
 
   savePlan() {
@@ -189,7 +204,7 @@ export class AdminManagementPanelComponent implements OnInit, OnChanges {
     this.planSaving = true;
     this.error = "";
 
-    this.adminService.savePlan(payload).subscribe({
+    this.adminService.savePlan(payload, this.selectedFile || undefined).subscribe({
       next: (saved) => {
         const exists = this.plans.some(p => p.id === saved.id);
         if (exists) {

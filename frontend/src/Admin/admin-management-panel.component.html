@@ -6,6 +6,9 @@
 
   <!-- USERS MODE -->
   <div *ngIf="activeTab === 'users'">
+    <app-admin-charts-panel [userStats]="userStats" [showAppointmentStats]="false"
+      [loading]="loading"></app-admin-charts-panel>
+
     <div class="table-wrapper">
       <!-- Create Agent Section -->
       <div *ngIf="createAgentOpen; else createButton" style="padding: 12px;">
@@ -89,7 +92,15 @@
 
   <!-- POLICIES MODE -->
   <div *ngIf="activeTab === 'policies'">
+    <!-- Reusing Chart Panel for Appointment Trends -->
+    <app-admin-charts-panel [appointmentStats]="appointmentStats" [showUserStats]="false"
+      [loading]="policyStatsLoading"></app-admin-charts-panel>
+
     <!-- Charts -->
+    <div *ngIf="policyStatsLoading" class="small-text">Loading policy charts...</div>
+    <div *ngIf="!policyStatsLoading && policyCategoryStats.length === 0 && policyUsageStats.length === 0"
+      class="small-text">No policy statistics available to display.</div>
+
     <ng-container *ngIf="buildBarChartData(policyCategoryStats, 'totalPolicies') as catData">
       <div class="chart-card">
         <div class="chart-title">Total policies by category</div>
@@ -156,6 +167,14 @@
           <input class="input" placeholder="Coverage" type="number" [(ngModel)]="planEdit.coverageAmount">
         </div>
         <textarea class="textarea" placeholder="Description" [(ngModel)]="planEdit.description"></textarea>
+        <div class="file-upload-row">
+          <input type="file" id="policyFile" (change)="onFileSelected($event)" class="hidden-file-input" />
+          <label for="policyFile" class="pill-button file-label">
+            <span *ngIf="!selectedFile">Attach Document</span>
+            <span *ngIf="selectedFile">Change Document</span>
+          </label>
+          <span class="file-name" *ngIf="selectedFile">{{ selectedFile.name }}</span>
+        </div>
         <div class="form-actions">
           <button type="button" class="pill-button" (click)="cancelPlanEdit()">Cancel</button>
           <button type="button" class="pill-button" [disabled]="planSaving"

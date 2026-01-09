@@ -1,14 +1,14 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdminService, DashboardSummary } from './admin.service';
-import { AdminKpiRowComponent } from './admin-kpi-row.component';
+
 import { AdminChartsPanelComponent } from './admin-charts-panel.component';
 import { AdminManagementPanelComponent } from './admin-management-panel.component';
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, AdminKpiRowComponent, AdminChartsPanelComponent, AdminManagementPanelComponent],
+  imports: [CommonModule, AdminChartsPanelComponent, AdminManagementPanelComponent],
   templateUrl: './admin-dashboard.component.html',
   styleUrls: ['./admin-dashboard.component.css']
 })
@@ -48,18 +48,7 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.error = "";
 
-    // We can use forkJoin but to keep it simple and readable
-    this.adminService.getSummary().subscribe({
-      next: (res) => {
-        this.summary = res;
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        console.error("Failed to load summary", err);
-        this.error = "Could not load dashboard data. Please try again.";
-        this.cdr.detectChanges();
-      }
-    });
+
 
     this.adminService.getDailyUserStats().subscribe({
       next: (res) => this.userStats = res || [],
@@ -110,25 +99,10 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     });
   }
 
-  get kpiStats() {
-    return this.summary ? {
-      appointments: {
-        today: this.summary.todaysAppointments || 0,
-        last7Days: this.summary.last7DaysAppointments || 0,
-        allTime: this.summary.allTimeAppointments || 0
-      },
-      customers: this.summary.totalCustomers || 0,
-      agents: this.summary.totalAgents || 0,
-      plans: this.summary.totalPlans || 0
-    } : null;
-  }
 
-  handleCardClick(target: string) {
-    if (target === 'customers') this.activeSection = 'users';
-    if (target === 'plans') this.activeSection = 'policies';
-  }
 
   setActiveSection(section: 'dashboard' | 'users' | 'policies') {
     this.activeSection = section;
+    this.cdr.detectChanges();
   }
 }

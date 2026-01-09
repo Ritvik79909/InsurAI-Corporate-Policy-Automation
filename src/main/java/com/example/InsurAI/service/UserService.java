@@ -21,6 +21,7 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final ProfileRepository profileRepository;
 
+
     public User registerCustomer(RegisterRequest request) {
         if (!StringUtils.hasText(request.getEmail()) ||
                 !StringUtils.hasText(request.getPassword()) ||
@@ -55,4 +56,5 @@ public class UserService {
     public Optional<User> findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
+
 }

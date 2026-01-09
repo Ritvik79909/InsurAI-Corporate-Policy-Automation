@@ -80,7 +80,24 @@ export class AdminService {
     return this.http.get<Plan[]>(`${this.baseUrl}/policies/plans`);
   }
 
-  savePlan(plan: Partial<Plan>): Observable<Plan> {
+  savePlan(plan: Partial<Plan>, file?: File): Observable<Plan> {
+    if (file) {
+      const formData = new FormData();
+      formData.append('name', plan.name || '');
+      formData.append('category', plan.category || '');
+      formData.append('premiumAmount', (plan.premiumAmount || 0).toString());
+      formData.append('coverageAmount', (plan.coverageAmount || 0).toString());
+      formData.append('description', plan.description || '');
+      formData.append('active', (plan.active ?? true).toString());
+      formData.append('file', file);
+
+      if (plan.id) {
+        return this.http.put<Plan>(`${this.baseUrl}/policies/plans/${plan.id}`, formData);
+      } else {
+        return this.http.post<Plan>(`${this.baseUrl}/policies/plans`, formData);
+      }
+    }
+
     if (plan.id) {
       return this.http.put<Plan>(`${this.baseUrl}/policies/plans/${plan.id}`, plan);
     } else {

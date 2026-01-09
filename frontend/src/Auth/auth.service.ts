@@ -8,6 +8,11 @@ export interface User {
   userId: number;
   name: string;
   email: string;
+  phone?: string;
+  location?: string;
+  bio?: string;
+  experienceYears?: number | null;
+  specialties?: string;
 }
 
 @Injectable({
@@ -26,7 +31,12 @@ export class AuthService {
           role: data.role,
           userId: data.userId,
           name: data.name,
-          email: data.email
+          email: data.email,
+          phone: data['phone'],
+          location: data['location'],
+          bio: data['bio'],
+          experienceYears: data['experienceYears'],
+          specialties: data['specialties']
         };
         this.setSession(authData);
       })
@@ -63,6 +73,14 @@ export class AuthService {
 
   getAuthData(): User | null {
     return this.getCurrentUser();
+  }
+
+  updateUser(userPart: Partial<User>) {
+    const current = this.getCurrentUser();
+    if (current) {
+      const updated = { ...current, ...userPart };
+      this.setSession(updated);
+    }
   }
 
   getCurrentUser(): User | null {

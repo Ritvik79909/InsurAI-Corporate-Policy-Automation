@@ -25,7 +25,7 @@ export class HeroSectionComponent {
   @Output() goHome = new EventEmitter<void>();
 
   get isLoggedIn(): boolean {
-    return !!this.auth?.token;
+    return !!(this.auth && this.auth.token);
   }
 
   get isCustomer(): boolean {

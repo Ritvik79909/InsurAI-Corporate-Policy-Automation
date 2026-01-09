@@ -21,12 +21,13 @@
       </div>
 
       <ng-container [ngSwitch]="activeSection">
-        <app-admin-management-panel *ngSwitchCase="'users'" mode="users"></app-admin-management-panel>
-        <app-admin-management-panel *ngSwitchCase="'policies'" mode="policies"></app-admin-management-panel>
+        <app-admin-management-panel *ngSwitchCase="'users'" mode="users"
+          [userStats]="userStats"></app-admin-management-panel>
+        <app-admin-management-panel *ngSwitchCase="'policies'" mode="policies"
+          [appointmentStats]="appointmentStats"></app-admin-management-panel>
 
         <ng-container *ngSwitchDefault>
-          <app-admin-kpi-row [stats]="kpiStats" [loading]="loading"
-            (cardClick)="handleCardClick($event)"></app-admin-kpi-row>
+
 
           <app-admin-charts-panel [userStats]="userStats" [appointmentStats]="appointmentStats"
             [loading]="chartsLoading"></app-admin-charts-panel>
